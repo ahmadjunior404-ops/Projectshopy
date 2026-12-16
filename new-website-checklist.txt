@@ -1,0 +1,103 @@
+========================================================================
+KEY FEATURES & CHECKLIST FOR ANY NEW FULL-STACK WEBSITE
+========================================================================
+
+1. PROJECT FOUNDATION & CONFIGURATION
+------------------------------------------------------------------------
+[ ] Logical folder separation (frontend client vs. backend API)
+[ ] .env for secrets (NEVER commit) + .env.example template with all keys
+[ ] .gitignore configured for .env, node_modules, .venv, build/dist, logs
+[ ] Central app config file (brand name, currency, metadata)
+[ ] Health check endpoint (e.g., GET /api/health/) verifying API + DB
+[ ] Clear README.md (stack, installation, env vars, commands, endpoints)
+
+2. UI, UX & ACCESSIBILITY
+------------------------------------------------------------------------
+[ ] Responsive layout across mobile, tablet, and desktop
+[ ] Consistent navigation bar, hero/landing section, and footer
+[ ] Loading states/spinners on page loads, forms, and uploads
+[ ] Disabled submit buttons while requests are in flight (prevent double submits)
+[ ] Clear success/error toast notifications and inline form validation
+[ ] Empty states (no search results, empty lists) and ErrorBoundary / 404 page
+[ ] Semantic HTML, accessible labels (aria-label), and keyboard navigation
+
+3. AUTHENTICATION & AUTHORIZATION
+------------------------------------------------------------------------
+[ ] Sign up, sign in, sign out, and profile view/edit
+[ ] Secure password hashing (never store plain-text passwords)
+[ ] Session or JWT auth (access + refresh tokens, auto-refresh on 401)
+[ ] Role-based access control (e.g., Customer vs. Admin)
+[ ] Protected frontend routes (RequireAuth / RequireAdmin)
+[ ] Backend permission checks on EVERY private/admin endpoint
+[ ] Resource ownership checks (users can only view/edit their own records)
+
+4. DATABASE & BACKEND DATA INTEGRITY
+------------------------------------------------------------------------
+[ ] Relational schema with proper primary keys, foreign keys, and indexes
+[ ] Versioned migrations (and seed scripts for dev/demo setup)
+[ ] Backend input validation on all endpoints (never rely on frontend alone)
+[ ] Server-side calculation of prices, fees, discounts, and totals
+[ ] Historical snapshots on transactions (e.g., save price at time of purchase)
+[ ] Safe deletes / soft-archival when records are referenced by history
+
+5. FRONTEND STATE & API INTEGRATION
+------------------------------------------------------------------------
+[ ] Centralized API helper (base URL via VITE_API_URL, auth headers, error parsing)
+[ ] Clean state separation (separate Auth, Data, Cart/Workflow, Notification contexts)
+[ ] Persistent client state where appropriate (e.g., localStorage + server sync)
+[ ] Search, filtering, sorting, and pagination on list views
+
+6. MEDIA UPLOADS & EXTERNAL INTEGRATIONS (PAYMENTS / EMAIL / ETC.)
+------------------------------------------------------------------------
+[ ] Cloud media storage (e.g., Cloudinary / S3) instead of local server disk in prod
+[ ] Strict file type (MIME + extension) and file size validation on backend
+[ ] Server-side initialization and verification for payments (never trust redirects)
+[ ] Signed webhook endpoint (verify signature header)
+[ ] Idempotency / duplicate-processing guard + atomic transactions for stock/balances
+
+    Payment Gateway <-> Frontend Verification Flow:
+    1. Checkout Submit: Frontend sends cart/shipping details to backend
+       (POST /api/orders/); backend validates stock, calculates totals, and
+       creates a PENDING order.
+    2. Initialize Payment: Frontend calls backend (POST /api/payments/initialize/);
+       backend generates a unique tx_ref, sets redirect_url to the frontend
+       callback route (/payment/callback), calls the gateway using secret keys,
+       and returns the hosted payment_link.
+    3. Hosted Checkout Redirect: Frontend redirects browser to payment_link.
+    4. Gateway Callback to Frontend: Gateway redirects back to frontend
+       (/payment/callback?status=...&tx_ref=...&transaction_id=...).
+    5. Frontend Triggers Backend Verify: Callback page shows a loading spinner
+       and sends tx_ref, transaction_id, and status to backend
+       (GET/POST /api/payments/verify/). Never mark paid from URL params alone.
+    6. Backend Gateway Verification: Backend queries the gateway API directly
+       with its secret key and checks: status == successful, tx_ref matches,
+       currency matches, and amount >= expected order total.
+    7. Atomic Finalization: Inside a DB transaction with row locks +
+       duplicate-payment guard, backend marks payment/order paid, deducts
+       stock, and clears the cart, returning the updated order to frontend.
+    8. Success / Failure UI: Frontend routes to /payment/success (order
+       summary) or /payment/failed (clear error + retry payment button).
+    9. Webhook Fallback: Signed backend webhook (verif-hash header check)
+       runs the same idempotent verification in case the user closes the tab
+       before /payment/callback finishes.
+
+7. SECURITY ESSENTIALS
+------------------------------------------------------------------------
+[ ] Secret keys stored only in environment variables (never in frontend code)
+[ ] Strict CORS allowlist (CLIENT_URL) and ALLOWED_HOSTS in production
+[ ] DEBUG=False in production with strong SECRET_KEY / JWT_SECRET
+[ ] HTTPS enforced in production
+
+8. TESTING & CODE QUALITY
+------------------------------------------------------------------------
+[ ] Automated backend tests using an isolated test database
+[ ] Tests covering auth/RBAC, validation, ownership, payments, and edge cases
+[ ] Frontend linter (eslint) and clean production build check (npm run build)
+
+9. DEPLOYMENT & OPERATIONS
+------------------------------------------------------------------------
+[ ] Separate dev and production environment variables
+[ ] Production server setup (e.g., gunicorn + whitenoise for Django, SPA rewrite for React)
+[ ] Git repository initialized and pushed to GitHub (clean commit history)
+[ ] Deployed frontend URL + deployed backend API URL verified end-to-end
+========================================================================

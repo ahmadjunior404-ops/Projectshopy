@@ -1,0 +1,10 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python / Django
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
