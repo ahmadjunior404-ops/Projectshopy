@@ -218,12 +218,13 @@ def product_list_view(request):
 
     search = request.query_params.get('q', '').strip()
     if search:
-        queryset = queryset.filter(
-            Q(name__icontains=search)
-            | Q(brand__icontains=search)
-            | Q(description__icontains=search)
-            | Q(sku__icontains=search)
-        )
+        for token in search.split():
+            queryset = queryset.filter(
+                Q(name__icontains=token)
+                | Q(brand__icontains=token)
+                | Q(sku__icontains=token)
+                | Q(category__name__icontains=token)
+            )
 
     category_slug = request.query_params.get('category', '').strip()
     if category_slug:

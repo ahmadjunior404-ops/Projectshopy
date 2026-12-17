@@ -154,6 +154,42 @@ class CatalogAndAdminCrudTests(APITestCase):
         self.assertEqual(res_detail.status_code, status.HTTP_200_OK)
         self.assertEqual(res_detail.data['product']['slug'], 'iphone-15-pro')
 
+    def test_search_excludes_description_only_matches_and_supports_multiword(self):
+        laptops = Category.objects.create(name='Laptops & Workstations', slug='laptops')
+        power = Category.objects.create(name='Wearables & Power', slug='wearables-power')
+
+        Product.objects.create(
+            category=laptops,
+            name='MacBook Air 13 M3',
+            slug='macbook-air-13-m3',
+            sku='APL-MBA-13',
+            brand='Apple',
+            price='1850000.00',
+            stock=4,
+            description='Lightweight laptop with Apple M3 chip.',
+            is_active=True,
+        )
+        Product.objects.create(
+            category=power,
+            name='Anker Prime 250W Power Bank',
+            slug='anker-prime-250w-power-bank',
+            sku='ANK-PB-250',
+            brand='Anker',
+            price='245000.00',
+            stock=10,
+            description='High-output portable charger for laptops and phones.',
+            is_active=True,
+        )
+
+        res_laptop = self.client.get('/api/products/?q=laptop')
+        self.assertEqual(res_laptop.status_code, status.HTTP_200_OK)
+        laptop_names = [p['name'] for p in res_laptop.data['products']]
+        self.assertEqual(laptop_names, ['MacBook Air 13 M3'])
+
+        res_multi = self.client.get('/api/products/?q=macbook%20air')
+        self.assertEqual(res_multi.status_code, status.HTTP_200_OK)
+        self.assertEqual([p['name'] for p in res_multi.data['products']], ['MacBook Air 13 M3'])
+
     def test_customer_cannot_mutate_catalog(self):
         self.client.force_authenticate(user=self.customer)
         res = self.client.post(
