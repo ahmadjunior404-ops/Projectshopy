@@ -34,10 +34,10 @@ export function ProductCard({ product }) {
   }
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-cyan-500/40 hover:shadow-md">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-cyan-500/40 hover:shadow-lg">
       <Link
         to={`/products/${product.slug}`}
-        className="relative block aspect-[4/3] overflow-hidden border-b border-slate-100 bg-white p-3"
+        className="relative block aspect-[4/3] overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white p-3"
       >
         {product.image_url ? (
           <img
@@ -56,18 +56,20 @@ export function ProductCard({ product }) {
             Featured
           </span>
         )}
+        {product.brand && (
+          <span className="absolute right-3 top-3 rounded-full border border-slate-200 bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 backdrop-blur-sm">
+            {product.brand}
+          </span>
+        )}
       </Link>
 
       <div className="flex flex-1 flex-col justify-between p-4">
         <div>
-          <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
-            <span className="font-medium text-cyan-700">
-              {product.category?.name || 'Gadget'}
-            </span>
-            {product.brand && <span>{product.brand}</span>}
-          </div>
+          <span className="text-xs font-medium text-cyan-700">
+            {product.category?.name || 'Gadget'}
+          </span>
 
-          <Link to={`/products/${product.slug}`} className="mt-1.5 block">
+          <Link to={`/products/${product.slug}`} className="mt-1 block">
             <h3 className="line-clamp-2 text-base font-semibold text-slate-900 transition group-hover:text-cyan-700">
               {product.name}
             </h3>

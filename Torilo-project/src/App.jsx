@@ -1,5 +1,5 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
-import { BrandMark } from './components/BrandLogo'
+import { BrandLogo } from './components/BrandLogo'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { Navbar } from './components/Navbar'
 import { RequireAdmin, RequireAuth } from './components/ProtectedRoute'
@@ -142,16 +142,73 @@ export function App() {
                       <Route path="*" element={<NotFoundPage />} />
                     </Routes>
                   </main>
-                  <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-                    <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-2 px-4 sm:flex-row">
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
-                        <BrandMark className="h-5 w-5" />
-                        <span>{STORE_CONFIG.name}</span>
-                      </span>
-                      <span className="hidden text-slate-300 sm:inline">·</span>
-                      <span>
-                        {STORE_CONFIG.tagline} · Currency: {STORE_CONFIG.currencyCode} ({STORE_CONFIG.currencySymbol})
-                      </span>
+                  <footer className="border-t border-slate-800 bg-slate-900 text-slate-300">
+                    <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-12 lg:px-8">
+                      <div className="space-y-3 lg:col-span-5">
+                        <BrandLogo inverted />
+                        <p className="max-w-sm text-xs leading-relaxed text-slate-400">
+                          Authentic smartphones, creator laptops, studio audio, and high-output power
+                          gear priced in Nigerian Naira ({STORE_CONFIG.currencySymbol}) with secure
+                          Flutterwave checkout.
+                        </p>
+                      </div>
+
+                      <div className="space-y-2.5 text-xs lg:col-span-4">
+                        <p className="font-display text-xs font-bold uppercase tracking-wider text-white">
+                          Shop Categories
+                        </p>
+                        <ul className="space-y-2 text-slate-400">
+                          <li>
+                            <Link to="/products?category=smartphones-tablets" className="hover:text-cyan-400">
+                              Smartphones &amp; Tablets
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/products?category=laptops-workstations" className="hover:text-cyan-400">
+                              Laptops &amp; Workstations
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/products?category=audio-headphones" className="hover:text-cyan-400">
+                              Audio &amp; Headphones
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/products?category=wearables-power" className="hover:text-cyan-400">
+                              Wearables &amp; Power
+                            </Link>
+                          </li>
+                        </ul>
+                      </div>
+
+                      <div className="space-y-2.5 text-xs lg:col-span-3">
+                        <p className="font-display text-xs font-bold uppercase tracking-wider text-white">
+                          Customer Care
+                        </p>
+                        <ul className="space-y-2 text-slate-400">
+                          <li>
+                            <Link to="/orders" className="hover:text-cyan-400">
+                              Track an Order
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/cart" className="hover:text-cyan-400">
+                              Shopping Cart
+                            </Link>
+                          </li>
+                          <li>
+                            <Link to="/profile" className="hover:text-cyan-400">
+                              Account Profile
+                            </Link>
+                          </li>
+                        </ul>
+                        <p className="pt-2 text-[11px] font-medium text-cyan-300">
+                          Payments verified in {STORE_CONFIG.currencyCode} ({STORE_CONFIG.currencySymbol}) via Flutterwave
+                        </p>
+                      </div>
+                    </div>
+                    <div className="border-t border-slate-800 py-4 text-center text-[11px] text-slate-500">
+                      © {new Date().getFullYear()} {STORE_CONFIG.name} · All rights reserved
                     </div>
                   </footer>
                 </div>

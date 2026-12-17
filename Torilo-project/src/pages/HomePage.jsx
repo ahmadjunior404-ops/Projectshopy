@@ -24,6 +24,19 @@ const CATEGORY_ICONS = {
   'wearables-power': FiWatch,
 }
 
+const TOP_BRANDS = [
+  'Apple',
+  'Samsung',
+  'Sony',
+  'Google',
+  'Bose',
+  'Lenovo',
+  'ASUS',
+  'Anker',
+  'JBL',
+  'UGREEN',
+]
+
 export function HomePage() {
   const {
     categories,
@@ -46,13 +59,21 @@ export function HomePage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 lg:px-8">
-      <section className="overflow-hidden rounded-3xl bg-slate-900 px-6 py-12 text-white shadow-xl sm:px-10 lg:px-14 lg:py-16">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
+      <section className="relative overflow-hidden rounded-3xl bg-slate-900 px-6 py-12 text-white shadow-xl sm:px-10 lg:px-14 lg:py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-28 left-1/3 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl"
+        />
+        <div className="relative grid items-center gap-8 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-300">
               {STORE_CONFIG.name} · Naira ({STORE_CONFIG.currencySymbol}) · Flutterwave Checkout
             </span>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl sm:leading-[1.1]">
               Authentic Electronics &amp; Smart Gadgets, Delivered Fast.
             </h1>
             <p className="max-w-2xl text-base text-slate-300 sm:text-lg">
@@ -62,21 +83,35 @@ export function HomePage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
+                className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-cyan-400"
               >
                 Explore Catalog
                 <FiArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/orders"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/50 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
               >
                 Track an Order
               </Link>
             </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <FiShield className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+                1-Year Hardware Warranty
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FiTruck className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+                Same-Day Lagos Dispatch
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FiZap className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+                Instant NGN Checkout
+              </span>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-950/75 p-5 lg:col-span-5">
+          <div className="rounded-2xl border border-slate-700/70 bg-slate-950/80 p-5 shadow-2xl backdrop-blur lg:col-span-5">
             {heroSpotlight ? (
               <Link to={`/products/${heroSpotlight.slug}`} className="group block space-y-4">
                 <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-cyan-300">
@@ -85,7 +120,7 @@ export function HomePage() {
                     View Gadget →
                   </span>
                 </div>
-                <div className="aspect-[16/10] overflow-hidden rounded-xl bg-white p-3">
+                <div className="aspect-[16/10] overflow-hidden rounded-xl bg-gradient-to-b from-slate-50 to-white p-3">
                   <img
                     src={heroSpotlight.image_url}
                     alt={heroSpotlight.name}
@@ -135,6 +170,25 @@ export function HomePage() {
         </div>
       </section>
 
+      <section aria-label="Shop by brand" className="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <span className="shrink-0 text-xs font-bold uppercase tracking-wider text-slate-500">
+            Shop by Brand
+          </span>
+          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+            {TOP_BRANDS.map((brand) => (
+              <Link
+                key={brand}
+                to={`/products?q=${encodeURIComponent(brand)}`}
+                className="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-cyan-500/50 hover:bg-cyan-50 hover:text-cyan-800"
+              >
+                {brand}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {catalogError && (
         <div
           role="alert"
@@ -180,7 +234,7 @@ export function HomePage() {
                 to={`/products?category=${category.slug}`}
                 className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-cyan-500/40 hover:shadow-md"
               >
-                <div className="relative aspect-[16/9] overflow-hidden border-b border-slate-100 bg-white p-3">
+                <div className="relative aspect-[16/9] overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white p-3">
                   {category.image_url ? (
                     <img
                       src={category.image_url}

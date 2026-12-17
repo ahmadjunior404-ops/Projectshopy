@@ -50,20 +50,24 @@ export function BrandMark({ className = 'h-9 w-9' }) {
   )
 }
 
-export function BrandLogo({ showTagline = true, compact = false }) {
+export function BrandLogo({ showTagline = true, compact = false, inverted = false }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       <BrandMark className={compact ? 'h-7 w-7 shrink-0' : 'h-9 w-9 shrink-0'} />
       <span className="leading-tight text-left">
         <span
-          className={`block font-extrabold tracking-tight text-slate-900 ${
-            compact ? 'text-sm' : 'text-base'
-          }`}
+          className={`block font-display font-extrabold tracking-tight ${
+            inverted ? 'text-white' : 'text-slate-900'
+          } ${compact ? 'text-sm' : 'text-base'}`}
         >
-          Sonic<span className="text-cyan-600">Gadgets</span>
+          Sonic<span className={inverted ? 'text-cyan-400' : 'text-cyan-600'}>Gadgets</span>
         </span>
         {showTagline && (
-          <span className="block text-[11px] font-medium text-slate-500">
+          <span
+            className={`block text-[11px] font-medium ${
+              inverted ? 'text-slate-400' : 'text-slate-500'
+            }`}
+          >
             {STORE_CONFIG.tagline} · {STORE_CONFIG.currencyCode}
           </span>
         )}
