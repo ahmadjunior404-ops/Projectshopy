@@ -1,10 +1,10 @@
 /**
- * Central store configuration. Update `name` whenever you decide on your final brand name.
+ * Central store configuration for SonicGadgets.
  */
 export const STORE_CONFIG = {
-  name: 'Electronics Store',
-  isPlaceholderName: true,
-  tagline: 'Modern Electronics & Gadgets',
+  name: 'SonicGadgets',
+  isPlaceholderName: false,
+  tagline: 'Electronics & Smart Gadgets',
   currencyCode: 'NGN',
   currencySymbol: '₦',
 }

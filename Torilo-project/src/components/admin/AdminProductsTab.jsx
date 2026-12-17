@@ -211,8 +211,11 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Name</label>
+              <label htmlFor="prod-name" className="block text-xs font-semibold text-slate-700">
+                Name
+              </label>
               <input
+                id="prod-name"
                 type="text"
                 required
                 value={form.name}
@@ -222,8 +225,11 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Brand</label>
+              <label htmlFor="prod-brand" className="block text-xs font-semibold text-slate-700">
+                Brand
+              </label>
               <input
+                id="prod-brand"
                 type="text"
                 value={form.brand}
                 onChange={(e) => setForm((p) => ({ ...p, brand: e.target.value }))}
@@ -232,8 +238,11 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">SKU</label>
+              <label htmlFor="prod-sku" className="block text-xs font-semibold text-slate-700">
+                SKU
+              </label>
               <input
+                id="prod-sku"
                 type="text"
                 required
                 value={form.sku}
@@ -243,8 +252,11 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Category</label>
+              <label htmlFor="prod-category" className="block text-xs font-semibold text-slate-700">
+                Category
+              </label>
               <select
+                id="prod-category"
                 required
                 value={form.category_id}
                 onChange={(e) => setForm((p) => ({ ...p, category_id: e.target.value }))}
@@ -262,8 +274,11 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Price (NGN)</label>
+              <label htmlFor="prod-price" className="block text-xs font-semibold text-slate-700">
+                Price (NGN)
+              </label>
               <input
+                id="prod-price"
                 type="number"
                 required
                 min="1"
@@ -275,8 +290,11 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Stock Quantity</label>
+              <label htmlFor="prod-stock" className="block text-xs font-semibold text-slate-700">
+                Stock Quantity
+              </label>
               <input
+                id="prod-stock"
                 type="number"
                 required
                 min="0"
@@ -289,8 +307,11 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
 
           <div className="grid gap-4 lg:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Description</label>
+              <label htmlFor="prod-description" className="block text-xs font-semibold text-slate-700">
+                Description
+              </label>
               <textarea
+                id="prod-description"
                 required
                 rows={4}
                 value={form.description}
@@ -300,10 +321,11 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="prod-specs" className="block text-xs font-semibold text-slate-700">
                 Specs (JSON object)
               </label>
               <textarea
+                id="prod-specs"
                 rows={4}
                 value={form.specsText}
                 onChange={(e) => setForm((p) => ({ ...p, specsText: e.target.value }))}
@@ -313,7 +335,7 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="prod-image-url" className="block text-xs font-semibold text-slate-700">
               Product Image (Cloudinary Upload or URL)
             </label>
             <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -336,6 +358,7 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
               </label>
 
               <input
+                id="prod-image-url"
                 type="text"
                 placeholder="https://res.cloudinary.com/..."
                 value={form.image_url}

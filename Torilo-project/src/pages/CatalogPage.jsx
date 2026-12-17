@@ -4,6 +4,8 @@ import { FiSearch, FiSliders, FiX } from 'react-icons/fi'
 import { ProductCard } from '../components/ProductCard'
 import { apiFetch } from '../lib/api'
 
+const PAGE_SIZE = 12
+
 const SORT_OPTIONS = [
   { value: 'newest', label: 'Newest First' },
   { value: 'price_asc', label: 'Price: Low to High' },
@@ -19,6 +21,7 @@ export function CatalogPage() {
 
   const [categories, setCategories] = useState([])
   const [products, setProducts] = useState([])
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -47,6 +50,7 @@ export function CatalogPage() {
       .then((data) => {
         if (active) {
           setProducts(data.products || [])
+          setVisibleCount(PAGE_SIZE)
           setError('')
         }
       })
@@ -127,11 +131,12 @@ export function CatalogPage() {
       </div>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           <button
             type="button"
+            aria-pressed={!activeCategory}
             onClick={() => updateParam('category', '')}
-            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
               !activeCategory
                 ? 'bg-slate-900 text-white'
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
@@ -143,8 +148,9 @@ export function CatalogPage() {
             <button
               key={cat.id}
               type="button"
+              aria-pressed={activeCategory === cat.slug}
               onClick={() => updateParam('category', cat.slug)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 activeCategory === cat.slug
                   ? 'bg-slate-900 text-white'
                   : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
@@ -155,20 +161,27 @@ export function CatalogPage() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
-          <FiSliders className="h-4 w-4 text-slate-500" aria-hidden="true" />
-          <select
-            value={activeSort}
-            onChange={(e) => updateParam('sort', e.target.value)}
-            aria-label="Sort products"
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 outline-none focus:border-cyan-600"
-          >
-            {SORT_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+        <div className="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
+          {!loading && (
+            <span className="text-xs font-medium text-slate-500">
+              Showing {Math.min(visibleCount, products.length)} of {products.length}
+            </span>
+          )}
+          <div className="flex items-center gap-2">
+            <FiSliders className="h-4 w-4 text-slate-500" aria-hidden="true" />
+            <select
+              value={activeSort}
+              onChange={(e) => updateParam('sort', e.target.value)}
+              aria-label="Sort products"
+              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 outline-none focus:border-cyan-600"
+            >
+              {SORT_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </div>
 
@@ -212,10 +225,24 @@ export function CatalogPage() {
           </button>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
+        <div className="space-y-8">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.slice(0, visibleCount).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+
+          {products.length > visibleCount && (
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="rounded-xl border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-100"
+              >
+                Show More ({products.length - visibleCount} remaining)
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -10,15 +10,31 @@ export function ProductProvider({ children }) {
   const [error, setError] = useState('')
 
   const loadCatalogSummary = useCallback(async () => {
-    const [catRes, featuredRes, latestRes] = await Promise.all([
+    const [catResult, featuredResult, latestResult] = await Promise.allSettled([
       apiFetch('/api/categories/'),
       apiFetch('/api/products/?featured=true'),
       apiFetch('/api/products/?sort=newest'),
     ])
+
+    const failed = [catResult, featuredResult, latestResult].find(
+      (res) => res.status === 'rejected',
+    )
+
+    if (
+      catResult.status === 'rejected' &&
+      featuredResult.status === 'rejected' &&
+      latestResult.status === 'rejected'
+    ) {
+      throw catResult.reason || new Error('Unable to load store catalog.')
+    }
+
     return {
-      categories: catRes.categories || [],
-      featuredProducts: featuredRes.products || [],
-      latestProducts: (latestRes.products || []).slice(0, 6),
+      categories: catResult.status === 'fulfilled' ? catResult.value.categories || [] : [],
+      featuredProducts:
+        featuredResult.status === 'fulfilled' ? featuredResult.value.products || [] : [],
+      latestProducts:
+        latestResult.status === 'fulfilled' ? (latestResult.value.products || []).slice(0, 12) : [],
+      partialError: failed ? failed.reason?.message || 'Some catalog items could not load.' : '',
     }
   }, [])
 
@@ -30,7 +46,7 @@ export function ProductProvider({ children }) {
           setCategories(data.categories)
           setFeaturedProducts(data.featuredProducts)
           setLatestProducts(data.latestProducts)
-          setError('')
+          setError(data.partialError)
         }
       })
       .catch((err) => {
@@ -56,7 +72,7 @@ export function ProductProvider({ children }) {
       setCategories(data.categories)
       setFeaturedProducts(data.featuredProducts)
       setLatestProducts(data.latestProducts)
-      setError('')
+      setError(data.partialError)
     } catch (err) {
       setError(err.message || 'Unable to refresh store catalog.')
     } finally {

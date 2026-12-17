@@ -8,6 +8,7 @@ import {
   FiShoppingCart,
 } from 'react-icons/fi'
 import { LoadingSpinner } from '../components/LoadingSpinner'
+import { ProductCard } from '../components/ProductCard'
 import { useCart } from '../context/useCart'
 import { useNotification } from '../context/useNotification'
 import { apiFetch } from '../lib/api'
@@ -18,6 +19,7 @@ export function ProductDetailPage() {
   const { addToCart } = useCart()
   const { notifySuccess, notifyError } = useNotification()
   const [product, setProduct] = useState(null)
+  const [relatedProducts, setRelatedProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [quantity, setQuantity] = useState(1)
@@ -27,10 +29,27 @@ export function ProductDetailPage() {
   useEffect(() => {
     let active = true
     apiFetch(`/api/products/${slug}/`)
-      .then((data) => {
-        if (active) {
-          setProduct(data.product)
-          setError('')
+      .then(async (data) => {
+        if (!active) return
+        setProduct(data.product)
+        setQuantity(1)
+        setCartNotice({ type: '', message: '' })
+        setError('')
+
+        const catSlug = data.product?.category?.slug
+        if (catSlug) {
+          try {
+            const rel = await apiFetch(`/api/products/?category=${encodeURIComponent(catSlug)}`)
+            if (active) {
+              setRelatedProducts(
+                (rel.products || []).filter((item) => item.id !== data.product.id).slice(0, 3),
+              )
+            }
+          } catch {
+            if (active) setRelatedProducts([])
+          }
+        } else {
+          setRelatedProducts([])
         }
       })
       .catch((err) => {
@@ -124,15 +143,15 @@ export function ProductDetailPage() {
       </nav>
 
       <div className="grid gap-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:grid-cols-12 lg:p-8">
-        <div className="overflow-hidden rounded-2xl bg-slate-900 lg:col-span-6">
+        <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-slate-100 bg-white p-4 lg:col-span-6">
           {product.image_url ? (
             <img
               src={product.image_url}
               alt={product.name}
-              className="h-full max-h-[420px] w-full object-cover"
+              className="h-full max-h-[420px] w-full object-contain"
             />
           ) : (
-            <div className="flex h-80 items-center justify-center text-slate-500">
+            <div className="flex h-80 w-full items-center justify-center rounded-xl bg-slate-100 text-slate-400">
               <FiPackage className="h-16 w-16" aria-hidden="true" />
             </div>
           )}
@@ -253,6 +272,34 @@ export function ProductDetailPage() {
               </div>
             ))}
           </dl>
+        </section>
+      )}
+
+      {relatedProducts.length > 0 && (
+        <section className="space-y-5">
+          <div className="flex items-end justify-between gap-2">
+            <div>
+              <h2 className="text-xl font-bold tracking-tight text-slate-900">
+                Similar in {product.category?.name || 'This Category'}
+              </h2>
+              <p className="text-sm text-slate-600">
+                More verified options you can compare.
+              </p>
+            </div>
+            {product.category?.slug && (
+              <Link
+                to={`/products?category=${product.category.slug}`}
+                className="text-sm font-semibold text-cyan-700 hover:underline"
+              >
+                View category →
+              </Link>
+            )}
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedProducts.map((item) => (
+              <ProductCard key={item.id} product={item} />
+            ))}
+          </div>
         </section>
       )}
     </div>

@@ -37,22 +37,22 @@ export function ProductCard({ product }) {
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-cyan-500/40 hover:shadow-md">
       <Link
         to={`/products/${product.slug}`}
-        className="relative block aspect-[4/3] overflow-hidden bg-slate-900"
+        className="relative block aspect-[4/3] overflow-hidden border-b border-slate-100 bg-white p-3"
       >
         {product.image_url ? (
           <img
             src={product.image_url}
             alt={product.name}
             loading="lazy"
-            className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-slate-500">
+          <div className="flex h-full items-center justify-center rounded-xl bg-slate-100 text-slate-400">
             <FiPackage className="h-12 w-12" aria-hidden="true" />
           </div>
         )}
         {product.is_featured && (
-          <span className="absolute left-3 top-3 rounded-full bg-cyan-500 px-2.5 py-0.5 text-[11px] font-semibold text-slate-950">
+          <span className="absolute left-3 top-3 rounded-full bg-cyan-500 px-2.5 py-0.5 text-[11px] font-semibold text-slate-950 shadow-sm">
             Featured
           </span>
         )}
@@ -72,16 +72,12 @@ export function ProductCard({ product }) {
               {product.name}
             </h3>
           </Link>
-
-          <p className="mt-1.5 line-clamp-2 text-xs text-slate-600">
-            {product.description}
-          </p>
         </div>
 
         <div className="mt-4 space-y-2 border-t border-slate-100 pt-3">
           <div className="flex items-end justify-between gap-2">
             <div>
-              <p className="text-lg font-bold text-slate-900">
+              <p className="text-lg font-bold tabular-nums text-slate-900">
                 {formatNaira(product.price)}
               </p>
               <p

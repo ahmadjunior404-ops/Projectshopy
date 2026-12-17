@@ -107,7 +107,7 @@ def initialize_flutterwave_payment(order: Order, payment: Payment) -> str:
             'order_reference': order.order_reference,
         },
         'customizations': {
-            'title': 'Electronics & Gadgets Store',
+            'title': 'SonicGadgets',
             'description': f'Payment for order {order.order_reference}',
         },
     }

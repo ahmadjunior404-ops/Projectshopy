@@ -2,7 +2,7 @@
 
 **Stack:** React + Vite + Tailwind CSS + React Icons + Context API | Django + Django REST Framework + SimpleJWT | Neon PostgreSQL | Flutterwave (`NGN` / `₦`) | Cloudinary
 
-**Store Name:** Placeholder (`Electronics Store` in `src/config/store.js` — pending final brand decision)
+**Store Name:** `SonicGadgets` (configured in `src/config/store.js`, `src/components/BrandLogo.jsx`, and `public/favicon.svg`)
 
 ---
 
@@ -57,5 +57,5 @@
 ---
 
 ## Remaining / Optional Next
-- [ ] Replace placeholder brand name in `src/config/store.js` once you decide on a final store name.
+- [x] Replace placeholder brand name in `src/config/store.js` with `SonicGadgets` and add custom logo + favicon.
 - [ ] Production deployment configuration (Section 11).

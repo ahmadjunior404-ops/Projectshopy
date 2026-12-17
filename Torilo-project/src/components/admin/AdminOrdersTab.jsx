@@ -16,6 +16,12 @@ export function AdminOrdersTab({ orders, onRefresh }) {
     : orders
 
   const handleStatusChange = async (orderId, nextStatus) => {
+    if (
+      nextStatus === 'CANCELLED' &&
+      !window.confirm('Mark this order as CANCELLED? Customers will no longer be able to pay for it.')
+    ) {
+      return
+    }
     setFeedback({ type: '', message: '' })
     setUpdatingId(orderId)
     try {

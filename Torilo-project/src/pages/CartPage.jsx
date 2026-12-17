@@ -45,6 +45,7 @@ export function CartPage() {
   }
 
   const handleClear = async () => {
+    if (!window.confirm('Remove all items from your shopping cart?')) return
     setError('')
     try {
       await clearCart()

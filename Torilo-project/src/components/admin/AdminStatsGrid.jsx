@@ -1,11 +1,18 @@
 import {
   FiBox,
   FiClock,
-  FiDollarSign,
   FiShoppingBag,
   FiUsers,
 } from 'react-icons/fi'
 import { formatNaira } from '../../utils/currency'
+
+function NairaBadgeIcon({ className }) {
+  return (
+    <span aria-hidden="true" className={`font-bold leading-none ${className}`}>
+      ₦
+    </span>
+  )
+}
 
 export function AdminStatsGrid({ stats }) {
   const cards = [
@@ -30,7 +37,7 @@ export function AdminStatsGrid({ stats }) {
     {
       label: 'Successful Sales',
       value: formatNaira(stats?.successful_sales ?? 0),
-      icon: FiDollarSign,
+      icon: NairaBadgeIcon,
       accent: 'bg-emerald-50 text-emerald-700',
     },
     {
@@ -53,12 +60,14 @@ export function AdminStatsGrid({ stats }) {
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-slate-500">{card.label}</span>
               <span
-                className={`flex h-9 w-9 items-center justify-center rounded-xl ${card.accent}`}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${card.accent}`}
               >
-                <Icon className="h-4 w-4" aria-hidden="true" />
+                <Icon className="h-4 w-4 text-base" aria-hidden="true" />
               </span>
             </div>
-            <p className="mt-3 text-2xl font-bold text-slate-900">{card.value}</p>
+            <p className="mt-3 text-xl font-bold tabular-nums text-slate-900 xl:text-2xl">
+              {card.value}
+            </p>
           </div>
         )
       })}
