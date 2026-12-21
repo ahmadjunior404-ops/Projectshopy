@@ -1,4 +1,16 @@
 const TOKEN_STORAGE_KEY = 'torilo_auth_tokens'
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+
+/**
+ * Resolves relative `/api/...` paths against `VITE_API_URL` in production builds.
+ */
+export function resolveApiUrl(path) {
+  if (!API_BASE_URL || /^https?:\/\//i.test(path)) {
+    return path
+  }
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`
+  return `${API_BASE_URL}${normalizedPath}`
+}
 
 export function getStoredTokens() {
   try {
@@ -47,7 +59,7 @@ async function refreshAccessToken() {
     return null
   }
 
-  const response = await fetch('/api/auth/refresh/', {
+  const response = await fetch(resolveApiUrl('/api/auth/refresh/'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ refresh: tokens.refresh }),
@@ -79,7 +91,9 @@ export async function apiFetch(path, options = {}) {
     ...(auth && accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
   })
 
-  let response = await fetch(path, {
+  const requestUrl = resolveApiUrl(path)
+
+  let response = await fetch(requestUrl, {
     ...rest,
     headers: buildHeaders(tokens?.access),
   })
@@ -87,7 +101,7 @@ export async function apiFetch(path, options = {}) {
   if (response.status === 401 && auth && tokens?.refresh) {
     const freshAccess = await refreshAccessToken()
     if (freshAccess) {
-      response = await fetch(path, {
+      response = await fetch(requestUrl, {
         ...rest,
         headers: buildHeaders(freshAccess),
       })

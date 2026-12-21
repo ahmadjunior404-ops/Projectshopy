@@ -43,7 +43,19 @@ SECRET_KEY = (
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1'] + (['testserver'] if TESTING else [])
+
+def parse_csv_env(name: str, default: list[str] | None = None) -> list[str]:
+    raw = os.getenv(name, '')
+    items = [entry.strip().rstrip('/') for entry in raw.split(',') if entry.strip()]
+    return items if items else list(default or [])
+
+
+ALLOWED_HOSTS = parse_csv_env('ALLOWED_HOSTS', ['localhost', '127.0.0.1'])
+RENDER_EXTERNAL_HOSTNAME = os.getenv('RENDER_EXTERNAL_HOSTNAME', '').strip()
+if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+if TESTING and 'testserver' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append('testserver')
 
 
 # Application definition
@@ -160,10 +172,18 @@ MAILERS = {
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = 'api.User'
 
-CORS_ALLOWED_ORIGINS = [
-    os.getenv('CLIENT_URL', 'http://localhost:5173'),
-]
+CORS_ALLOWED_ORIGINS = list(
+    dict.fromkeys(
+        parse_csv_env('CORS_ALLOWED_ORIGINS', [])
+        + parse_csv_env('CLIENT_URL', ['http://localhost:5173'])
+    )
+)
 CORS_ALLOW_CREDENTIALS = True
+CSRF_TRUSTED_ORIGINS = [
+    origin for origin in CORS_ALLOWED_ORIGINS if origin.startswith(('http://', 'https://'))
+]
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
