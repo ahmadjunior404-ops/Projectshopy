@@ -15,9 +15,26 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.http import JsonResponse
 from django.urls import include, path
 
+
+def root_status_view(_request):
+    return JsonResponse(
+        {
+            'service': 'SonicGadgets Django REST API',
+            'status': 'online',
+            'endpoints': {
+                'health': '/api/health/',
+                'products': '/api/products/',
+                'categories': '/api/categories/',
+            },
+        }
+    )
+
+
 urlpatterns = [
+    path('', root_status_view),
     path('admin/', admin.site.urls),
     path('api/', include('api.urls')),
 ]
