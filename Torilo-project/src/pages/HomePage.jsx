@@ -59,7 +59,7 @@ export function HomePage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-3.5 py-5 sm:space-y-14 sm:px-6 sm:py-10 lg:px-8">
-      <section className="relative overflow-hidden rounded-2xl bg-slate-900 px-5 py-7 text-white shadow-xl sm:rounded-3xl sm:px-10 sm:py-12 lg:px-14 lg:py-16">
+      <section className="relative overflow-hidden rounded-2xl bg-slate-900 px-5 py-7 text-white shadow-xl dark:border dark:border-slate-800 sm:rounded-3xl sm:px-10 sm:py-12 lg:px-14 lg:py-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl"

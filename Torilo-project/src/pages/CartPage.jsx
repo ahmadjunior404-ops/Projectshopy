@@ -131,13 +131,13 @@ export function CartPage() {
                   <div className="flex items-center gap-4">
                     <Link
                       to={`/products/${product.slug}`}
-                      className="h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-900"
+                      className="h-20 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-1.5 dark:bg-slate-100"
                     >
                       {product.image_url ? (
                         <img
                           src={product.image_url}
                           alt={product.name}
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-contain"
                         />
                       ) : (
                         <div className="flex h-full items-center justify-center text-slate-500">
