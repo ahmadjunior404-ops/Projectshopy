@@ -22,7 +22,7 @@ export function AdminCustomersTab({ customers }) {
               <th className="px-4 py-3">Joined</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {customers.length === 0 ? (
               <tr>
                 <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
@@ -31,7 +31,7 @@ export function AdminCustomersTab({ customers }) {
               </tr>
             ) : (
               customers.map((customer) => (
-                <tr key={customer.id} className="hover:bg-slate-50/70">
+                <tr key={customer.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/70">
                   <td className="px-4 py-3 font-semibold text-slate-900">{customer.name}</td>
                   <td className="px-4 py-3 text-slate-600">{customer.email}</td>
                   <td className="px-4 py-3 text-slate-600">{customer.phone || '—'}</td>

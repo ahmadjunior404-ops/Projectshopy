@@ -432,17 +432,17 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {products.map((product) => (
-              <tr key={product.id} className="hover:bg-slate-50/70">
+              <tr key={product.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/70">
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-900">
+                    <span className="flex h-10 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-100">
                       {product.image_url ? (
                         <img
                           src={product.image_url}
                           alt={product.name}
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-contain"
                         />
                       ) : (
                         <FiPackage className="h-4 w-4 text-slate-500" aria-hidden="true" />
@@ -491,7 +491,7 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
                     <button
                       type="button"
                       onClick={() => openEdit(product)}
-                      className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                      className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                       aria-label={`Edit ${product.name}`}
                     >
                       <FiEdit2 className="h-4 w-4" />
