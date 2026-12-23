@@ -6,7 +6,7 @@ function getInitialPhase() {
   if (typeof window === 'undefined') {
     return 'done'
   }
-  if (window.location.pathname.startsWith('/payment/')) {
+  if (window.location.pathname !== '/') {
     return 'done'
   }
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
