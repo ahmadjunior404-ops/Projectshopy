@@ -3,9 +3,11 @@ import { FiAlertCircle, FiCheckCircle, FiInfo, FiX } from 'react-icons/fi'
 import { NotificationContext } from './useNotification'
 
 const STYLES = {
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-900',
-  error: 'border-rose-200 bg-rose-50 text-rose-900',
-  info: 'border-cyan-200 bg-cyan-50 text-cyan-900',
+  success:
+    'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/90 dark:text-emerald-200',
+  error:
+    'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-800 dark:bg-rose-950/90 dark:text-rose-200',
+  info: 'border-cyan-200 bg-cyan-50 text-cyan-900 dark:border-cyan-800 dark:bg-slate-900 dark:text-cyan-200',
 }
 
 const ICONS = {
@@ -56,7 +58,7 @@ export function NotificationProvider({ children }) {
       <div
         aria-live="polite"
         aria-label="Notifications"
-        className="pointer-events-none fixed bottom-4 right-4 z-50 flex w-full max-w-sm flex-col gap-2 px-4 sm:px-0"
+        className="pointer-events-none fixed bottom-20 left-4 right-4 z-50 flex flex-col gap-2 sm:bottom-5 sm:left-auto sm:right-5 sm:w-full sm:max-w-sm"
       >
         {notifications.map((item) => {
           const Icon = ICONS[item.type] || FiInfo

@@ -94,13 +94,13 @@ export function CatalogPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 md:flex-row md:items-end md:justify-between">
+    <div className="mx-auto max-w-7xl space-y-6 px-3.5 py-6 sm:space-y-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Electronics &amp; Gadgets Catalog
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-xs text-slate-600 sm:text-sm">
             Browse verified hardware priced in Nigerian Naira (₦).
           </p>
         </div>
@@ -131,7 +131,7 @@ export function CatalogPage() {
       </div>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+        <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           <button
             type="button"
             aria-pressed={!activeCategory}
@@ -195,13 +195,13 @@ export function CatalogPage() {
       )}
 
       {loading ? (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((idx) => (
             <div
               key={idx}
-              className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white p-4"
+              className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white p-3 sm:h-80 sm:p-4"
             >
-              <div className="h-44 rounded-xl bg-slate-200" />
+              <div className="h-32 rounded-xl bg-slate-200 sm:h-44" />
               <div className="mt-4 h-4 w-2/3 rounded bg-slate-200" />
               <div className="mt-2 h-3 w-1/2 rounded bg-slate-100" />
             </div>
@@ -226,7 +226,7 @@ export function CatalogPage() {
         </div>
       ) : (
         <div className="space-y-8">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
             {products.slice(0, visibleCount).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

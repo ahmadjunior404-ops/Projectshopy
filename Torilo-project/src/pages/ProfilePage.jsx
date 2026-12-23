@@ -1,12 +1,15 @@
 import { useState } from 'react'
-import { FiCheckCircle, FiUser } from 'react-icons/fi'
+import { FiCheckCircle, FiMonitor, FiUser } from 'react-icons/fi'
 import { LoadingSpinner } from '../components/LoadingSpinner'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { useAuth } from '../context/useAuth'
 import { useNotification } from '../context/useNotification'
+import { useTheme } from '../context/useTheme'
 import { apiFetch } from '../lib/api'
 
 export function ProfilePage() {
   const { user, refreshUser } = useAuth()
+  const { theme, systemTheme } = useTheme()
   const { notifySuccess, notifyError } = useNotification()
 
   const [name, setName] = useState(user?.name || '')
@@ -120,12 +123,37 @@ export function ProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-80 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
           >
-            {saving ? <LoadingSpinner size="sm" label="Saving..." /> : 'Save Changes'}
+            {saving ? (
+              <LoadingSpinner size="sm" tone="inverse" label="Saving..." />
+            ) : (
+              'Save Changes'
+            )}
           </button>
         </form>
       </div>
+
+      <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+        <div className="flex items-center gap-3 border-b border-slate-100 pb-4 dark:border-slate-800">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 dark:bg-cyan-950/60 dark:text-cyan-400">
+            <FiMonitor className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              Display &amp; Theme
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {theme === 'system'
+                ? `Matching your device setting (${systemTheme === 'dark' ? 'Dark' : 'Light'})`
+                : `Manual theme: ${theme === 'dark' ? 'Dark' : 'Light'}`}
+            </p>
+          </div>
+        </div>
+        <div className="mt-4">
+          <ThemeToggle variant="segmented" />
+        </div>
+      </section>
     </div>
   )
 }

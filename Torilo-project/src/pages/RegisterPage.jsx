@@ -157,10 +157,10 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center rounded-xl bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center rounded-xl bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-80"
           >
             {submitting ? (
-              <LoadingSpinner size="sm" label="Creating account..." />
+              <LoadingSpinner size="sm" tone="inverse" label="Creating account..." />
             ) : (
               'Create Account'
             )}

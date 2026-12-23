@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import { BrandLogo } from './components/BrandLogo'
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { MobileBottomNav } from './components/MobileBottomNav'
 import { Navbar } from './components/Navbar'
 import { RequireAdmin, RequireAuth } from './components/ProtectedRoute'
 import { STORE_CONFIG } from './config/store'
@@ -8,6 +9,7 @@ import { AuthProvider } from './context/AuthContext'
 import { CartProvider } from './context/CartContext'
 import { NotificationProvider } from './context/NotificationContext'
 import { ProductProvider } from './context/ProductContext'
+import { ThemeProvider } from './context/ThemeContext'
 import { AdminDashboardPage } from './pages/AdminDashboardPage'
 import { CartPage } from './pages/CartPage'
 import { CatalogPage } from './pages/CatalogPage'
@@ -54,12 +56,13 @@ function NotFoundPage() {
 export function App() {
   return (
     <ErrorBoundary>
-      <NotificationProvider>
-        <AuthProvider>
-          <ProductProvider>
-            <CartProvider>
-              <BrowserRouter>
-                <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+      <ThemeProvider>
+        <NotificationProvider>
+          <AuthProvider>
+            <ProductProvider>
+              <CartProvider>
+                <BrowserRouter>
+                  <div className="flex min-h-screen flex-col bg-slate-50 pb-16 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100 md:pb-0">
                   <a
                     href="#main-content"
                     className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
@@ -211,12 +214,14 @@ export function App() {
                       © {new Date().getFullYear()} {STORE_CONFIG.name} · All rights reserved
                     </div>
                   </footer>
+                  <MobileBottomNav />
                 </div>
               </BrowserRouter>
             </CartProvider>
           </ProductProvider>
         </AuthProvider>
       </NotificationProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   )
 }

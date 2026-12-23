@@ -50,22 +50,29 @@ export function BrandMark({ className = 'h-9 w-9' }) {
   )
 }
 
-export function BrandLogo({ showTagline = true, compact = false, inverted = false }) {
+export function BrandLogo({
+  showTagline = true,
+  hideTaglineOnMobile = false,
+  compact = false,
+  inverted = false,
+}) {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <BrandMark className={compact ? 'h-7 w-7 shrink-0' : 'h-9 w-9 shrink-0'} />
-      <span className="leading-tight text-left">
+    <span className="inline-flex items-center gap-2 sm:gap-2.5">
+      <BrandMark
+        className={compact ? 'h-7 w-7 shrink-0' : 'h-8 w-8 shrink-0 sm:h-9 sm:w-9'}
+      />
+      <span className="text-left leading-tight">
         <span
           className={`block font-display font-extrabold tracking-tight ${
-            inverted ? 'text-white' : 'text-slate-900'
-          } ${compact ? 'text-sm' : 'text-base'}`}
+            inverted ? 'text-white' : 'text-slate-900 dark:text-white'
+          } ${compact ? 'text-sm' : 'text-[15px] sm:text-base'}`}
         >
-          Sonic<span className={inverted ? 'text-cyan-400' : 'text-cyan-600'}>Gadgets</span>
+          Sonic<span className={inverted ? 'text-cyan-400' : 'text-cyan-600 dark:text-cyan-400'}>Gadgets</span>
         </span>
         {showTagline && (
           <span
-            className={`block text-[11px] font-medium ${
-              inverted ? 'text-slate-400' : 'text-slate-500'
+            className={`${hideTaglineOnMobile ? 'hidden sm:block' : 'block'} text-[11px] font-medium ${
+              inverted ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400'
             }`}
           >
             {STORE_CONFIG.tagline} · {STORE_CONFIG.currencyCode}

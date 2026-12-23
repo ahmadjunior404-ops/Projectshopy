@@ -252,10 +252,14 @@ export function CheckoutPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-600 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-80"
           >
             {submitting ? (
-              <LoadingSpinner size="sm" label="Initializing Flutterwave checkout..." />
+              <LoadingSpinner
+                size="sm"
+                tone="inverse"
+                label="Initializing Flutterwave checkout..."
+              />
             ) : (
               <>
                 <FiLock className="h-4 w-4" aria-hidden="true" />

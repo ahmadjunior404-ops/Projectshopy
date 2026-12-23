@@ -3,7 +3,9 @@ import { Link, useParams } from 'react-router-dom'
 import {
   FiArrowLeft,
   FiCheckCircle,
+  FiMinus,
   FiPackage,
+  FiPlus,
   FiShield,
   FiShoppingCart,
 } from 'react-icons/fi'
@@ -122,7 +124,7 @@ export function ProductDetailPage() {
   const outOfStock = product.stock <= 0
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl space-y-6 px-3.5 py-5 sm:space-y-8 sm:px-6 sm:py-10 lg:px-8">
       <nav className="flex flex-wrap items-center gap-2 text-xs text-slate-500" aria-label="Breadcrumb">
         <Link to="/products" className="hover:text-slate-900">
           Catalog
@@ -142,16 +144,16 @@ export function ProductDetailPage() {
         <span className="font-medium text-slate-900">{product.name}</span>
       </nav>
 
-      <div className="grid gap-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:grid-cols-12 lg:p-8">
-        <div className="group flex items-center justify-center overflow-hidden rounded-2xl border border-slate-100 bg-gradient-to-b from-slate-50 to-white p-6 lg:col-span-6">
+      <div className="grid gap-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:gap-8 sm:rounded-3xl sm:p-6 lg:grid-cols-12 lg:p-8">
+        <div className="group flex items-center justify-center overflow-hidden rounded-2xl border border-slate-100 bg-gradient-to-b from-slate-50 to-white p-4 dark:border-slate-800 dark:bg-slate-100 dark:bg-none sm:p-6 lg:col-span-6">
           {product.image_url ? (
             <img
               src={product.image_url}
               alt={product.name}
-              className="h-full max-h-[420px] w-full object-contain transition duration-300 group-hover:scale-105"
+              className="h-full max-h-[260px] w-full object-contain transition duration-300 group-hover:scale-105 sm:max-h-[420px]"
             />
           ) : (
-            <div className="flex h-80 w-full items-center justify-center rounded-xl bg-slate-100 text-slate-400">
+            <div className="flex h-64 w-full items-center justify-center rounded-xl bg-slate-100 text-slate-400 sm:h-80">
               <FiPackage className="h-16 w-16" aria-hidden="true" />
             </div>
           )}
@@ -211,32 +213,45 @@ export function ProductDetailPage() {
           </div>
 
           <div className="space-y-4 border-t border-slate-100 pt-5">
-            <div className="flex flex-wrap items-center gap-3">
-              <label htmlFor="detail-qty" className="text-sm font-medium text-slate-700">
-                Quantity
-              </label>
-              <input
-                id="detail-qty"
-                type="number"
-                min={1}
-                max={Math.max(1, product.stock)}
-                disabled={outOfStock || adding}
-                value={quantity}
-                onChange={(e) => {
-                  const val = Math.max(1, Math.min(product.stock || 1, Number(e.target.value) || 1))
-                  setQuantity(val)
-                }}
-                className="w-20 rounded-xl border border-slate-300 px-3 py-2 text-center text-sm font-semibold text-slate-900"
-              />
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="flex items-center justify-between gap-3 sm:justify-start">
+                <span className="text-sm font-medium text-slate-700">Quantity</span>
+                <div className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50">
+                  <button
+                    type="button"
+                    disabled={outOfStock || adding || quantity <= 1}
+                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    aria-label="Decrease quantity"
+                    className="flex h-11 w-11 items-center justify-center text-slate-700 transition hover:bg-slate-200/70 disabled:opacity-40"
+                  >
+                    <FiMinus className="h-4 w-4" />
+                  </button>
+                  <span
+                    aria-live="polite"
+                    className="min-w-[2.5rem] text-center text-sm font-bold tabular-nums text-slate-900"
+                  >
+                    {quantity}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={outOfStock || adding || quantity >= product.stock}
+                    onClick={() => setQuantity((q) => Math.min(product.stock || 1, q + 1))}
+                    aria-label="Increase quantity"
+                    className="flex h-11 w-11 items-center justify-center text-slate-700 transition hover:bg-slate-200/70 disabled:opacity-40"
+                  >
+                    <FiPlus className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
 
               <button
                 type="button"
                 disabled={outOfStock || adding}
                 onClick={handleAddToCart}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-cyan-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-cyan-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-700 disabled:cursor-not-allowed disabled:opacity-80"
               >
                 {adding ? (
-                  <LoadingSpinner size="sm" label="Adding..." />
+                  <LoadingSpinner size="sm" tone="inverse" label="Adding..." />
                 ) : (
                   <>
                     <FiShoppingCart className="h-4 w-4" aria-hidden="true" />
@@ -309,7 +324,7 @@ export function ProductDetailPage() {
               </Link>
             )}
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
             {relatedProducts.map((item) => (
               <ProductCard key={item.id} product={item} />
             ))}

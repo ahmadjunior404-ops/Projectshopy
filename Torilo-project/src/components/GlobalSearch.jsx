@@ -205,8 +205,8 @@ export function GlobalSearch({
           aria-label="Search SonicGadgets catalog"
           className={
             variant === 'mobile'
-              ? 'w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-16 text-sm text-slate-900 outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-600/20'
-              : 'w-48 rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-12 text-xs text-slate-900 outline-none transition focus:w-64 focus:border-cyan-600 focus:bg-white focus:ring-2 focus:ring-cyan-600/20 lg:w-56 lg:focus:w-72'
+              ? 'w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-16 text-sm text-slate-900 outline-none focus:border-cyan-600 focus:ring-2 focus:ring-cyan-600/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-400'
+              : 'w-48 rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-12 text-xs text-slate-900 outline-none transition focus:w-64 focus:border-cyan-600 focus:bg-white focus:ring-2 focus:ring-cyan-600/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900 lg:w-56 lg:focus:w-72'
           }
         />
 
@@ -218,13 +218,13 @@ export function GlobalSearch({
               inputRef.current?.focus()
             }}
             aria-label="Clear search query"
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 transition hover:bg-slate-200 hover:text-slate-700"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 transition hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-100"
           >
             <FiX className="h-3.5 w-3.5" />
           </button>
         ) : (
           variant === 'desktop' && (
-            <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-400 lg:inline-block">
+            <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-400 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-400 lg:inline-block">
               /
             </kbd>
           )
@@ -237,13 +237,13 @@ export function GlobalSearch({
           role="listbox"
           className={
             variant === 'mobile'
-              ? 'mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl'
-              : 'absolute right-0 top-full z-50 mt-2 w-[22rem] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:w-[26rem]'
+              ? 'mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900'
+              : 'absolute right-0 top-full z-50 mt-2 w-[22rem] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 sm:w-[26rem]'
           }
         >
           {!trimmedQuery ? (
             <div className="p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                 Popular Searches
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
@@ -255,17 +255,17 @@ export function GlobalSearch({
                       applyQuery(term)
                       inputRef.current?.focus()
                     }}
-                    className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 transition hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-800"
+                    className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 transition hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-cyan-500 dark:hover:bg-cyan-950/60 dark:hover:text-cyan-300"
                   >
                     {term}
                   </button>
                 ))}
               </div>
-              <div className="mt-3 border-t border-slate-100 pt-2.5">
+              <div className="mt-3 border-t border-slate-100 pt-2.5 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => navigateToCatalog('')}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700 hover:text-cyan-800"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300"
                 >
                   Browse full catalog
                   <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -273,31 +273,31 @@ export function GlobalSearch({
               </div>
             </div>
           ) : loading ? (
-            <div className="flex items-center gap-2.5 px-4 py-6 text-sm text-slate-500">
-              <FiLoader className="h-4 w-4 animate-spin text-cyan-600" aria-hidden="true" />
+            <div className="flex items-center gap-2.5 px-4 py-6 text-sm text-slate-500 dark:text-slate-400">
+              <FiLoader className="h-4 w-4 animate-spin text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
               <span>Searching for &ldquo;{trimmedQuery}&rdquo;...</span>
             </div>
           ) : searchError ? (
-            <div className="px-4 py-5 text-sm text-rose-600">{searchError}</div>
+            <div className="px-4 py-5 text-sm text-rose-600 dark:text-rose-400">{searchError}</div>
           ) : results.length === 0 ? (
             <div className="px-4 py-6 text-center">
-              <p className="text-sm font-medium text-slate-800">
+              <p className="text-sm font-medium text-slate-800 dark:text-slate-100">
                 No products matched &ldquo;{trimmedQuery}&rdquo;
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                 Try searching by model, brand (Apple, Samsung, Sony), or category.
               </p>
               <button
                 type="button"
                 onClick={() => navigateToCatalog('')}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
               >
                 View all products
               </button>
             </div>
           ) : (
             <div>
-              <ul className="max-h-80 divide-y divide-slate-100 overflow-y-auto">
+              <ul className="max-h-80 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800">
                 {results.map((product, index) => {
                   const isHighlighted = index === activeIndex
                   return (
@@ -307,29 +307,33 @@ export function GlobalSearch({
                         onClick={closeSearch}
                         onMouseEnter={() => setActiveIndex(index)}
                         className={`flex items-center gap-3 px-4 py-2.5 transition ${
-                          isHighlighted ? 'bg-cyan-50' : 'hover:bg-slate-50'
+                          isHighlighted
+                            ? 'bg-cyan-50 dark:bg-cyan-950/60'
+                            : 'hover:bg-slate-50 dark:hover:bg-slate-800/80'
                         }`}
                       >
                         <img
                           src={product.image_url}
                           alt={product.name}
-                          className="h-11 w-11 shrink-0 rounded-lg border border-slate-200 bg-slate-100 object-cover"
+                          className="h-11 w-11 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-0.5 dark:border-slate-700"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-slate-900">
+                          <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                             {product.name}
                           </p>
-                          <p className="truncate text-xs text-slate-500">
+                          <p className="truncate text-xs text-slate-500 dark:text-slate-400">
                             {product.brand} · {product.category?.name}
                           </p>
                         </div>
                         <div className="shrink-0 text-right">
-                          <p className="text-xs font-bold text-slate-900">
+                          <p className="text-xs font-bold text-slate-900 dark:text-white">
                             {formatNaira(product.price)}
                           </p>
                           <p
                             className={`text-[10px] font-medium ${
-                              product.stock > 0 ? 'text-emerald-600' : 'text-rose-600'
+                              product.stock > 0
+                                ? 'text-emerald-600 dark:text-emerald-400'
+                                : 'text-rose-600 dark:text-rose-400'
                             }`}
                           >
                             {product.stock > 0 ? 'In stock' : 'Out of stock'}
@@ -343,7 +347,7 @@ export function GlobalSearch({
               <button
                 type="button"
                 onClick={() => navigateToCatalog()}
-                className="flex w-full items-center justify-between border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-cyan-700 transition hover:bg-slate-100"
+                className="flex w-full items-center justify-between border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-cyan-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-cyan-400 dark:hover:bg-slate-800"
               >
                 <span>
                   See all {totalMatches} {totalMatches === 1 ? 'result' : 'results'} for &ldquo;

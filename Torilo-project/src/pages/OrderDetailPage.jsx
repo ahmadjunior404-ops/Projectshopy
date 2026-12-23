@@ -104,15 +104,15 @@ export function OrderDetailPage() {
           </div>
 
           {canPay && (
-            <button
-              type="button"
-              disabled={retrying}
-              onClick={handlePayNow}
-              className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-700 disabled:opacity-60"
-            >
-              {retrying ? (
-                <LoadingSpinner size="sm" label="Connecting Flutterwave..." />
-              ) : (
+              <button
+                type="button"
+                disabled={retrying}
+                onClick={handlePayNow}
+                className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-700 disabled:opacity-80"
+              >
+                {retrying ? (
+                  <LoadingSpinner size="sm" tone="inverse" label="Connecting Flutterwave..." />
+                ) : (
                 <>
                   <FiCreditCard className="h-4 w-4" aria-hidden="true" />
                   Pay {formatNaira(order.total_amount)} Now

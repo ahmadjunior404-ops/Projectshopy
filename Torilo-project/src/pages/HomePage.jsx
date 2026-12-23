@@ -58,8 +58,8 @@ export function HomePage() {
   ).slice(0, 6)
 
   return (
-    <div className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 lg:px-8">
-      <section className="relative overflow-hidden rounded-3xl bg-slate-900 px-6 py-12 text-white shadow-xl sm:px-10 lg:px-14 lg:py-16">
+    <div className="mx-auto max-w-7xl space-y-8 px-3.5 py-5 sm:space-y-14 sm:px-6 sm:py-10 lg:px-8">
+      <section className="relative overflow-hidden rounded-2xl bg-slate-900 px-5 py-7 text-white shadow-xl sm:rounded-3xl sm:px-10 sm:py-12 lg:px-14 lg:py-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl"
@@ -68,34 +68,34 @@ export function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-28 left-1/3 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl"
         />
-        <div className="relative grid items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-300">
+        <div className="relative grid items-center gap-6 sm:gap-8 lg:grid-cols-12">
+          <div className="space-y-4 sm:space-y-5 lg:col-span-7">
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-300 sm:text-xs">
               {STORE_CONFIG.name} · Naira ({STORE_CONFIG.currencySymbol}) · Flutterwave Checkout
             </span>
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl sm:leading-[1.1]">
+            <h1 className="text-2xl font-extrabold tracking-tight leading-tight sm:text-5xl sm:leading-[1.1]">
               Authentic Electronics &amp; Smart Gadgets, Delivered Fast.
             </h1>
-            <p className="max-w-2xl text-base text-slate-300 sm:text-lg">
+            <p className="max-w-2xl text-sm text-slate-300 sm:text-lg">
               Shop flagship smartphones, pro laptops, studio audio, and everyday tech in Nigerian
               Naira with secure Flutterwave checkout and real-time order tracking.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:gap-3 sm:pt-2">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-cyan-400"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-cyan-400 sm:px-5 sm:py-3"
               >
                 Explore Catalog
                 <FiArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/orders"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/50 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/50 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 sm:px-5 sm:py-3"
               >
-                Track an Order
+                Track Order
               </Link>
             </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[11px] text-slate-400 sm:gap-x-5 sm:gap-y-2 sm:pt-2 sm:text-xs">
               <span className="inline-flex items-center gap-1.5">
                 <FiShield className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
                 1-Year Hardware Warranty
@@ -170,12 +170,12 @@ export function HomePage() {
         </div>
       </section>
 
-      <section aria-label="Shop by brand" className="rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <span className="shrink-0 text-xs font-bold uppercase tracking-wider text-slate-500">
+      <section aria-label="Shop by brand" className="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm sm:px-5 sm:py-4">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+          <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-slate-500 sm:text-xs">
             Shop by Brand
           </span>
-          <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <div className="no-scrollbar flex snap-x snap-mandatory flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {TOP_BRANDS.map((brand) => (
               <Link
                 key={brand}
@@ -225,7 +225,7 @@ export function HomePage() {
           </span>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {categories.map((category) => {
             const Icon = CATEGORY_ICONS[category.slug] || FiCpu
             return (
@@ -234,7 +234,7 @@ export function HomePage() {
                 to={`/products?category=${category.slug}`}
                 className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-cyan-500/40 hover:shadow-md"
               >
-                <div className="relative aspect-[16/9] overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white p-3">
+                <div className="relative aspect-[16/9] overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white p-2 dark:border-slate-800 dark:bg-slate-100 dark:bg-none sm:p-3">
                   {category.image_url ? (
                     <img
                       src={category.image_url}
@@ -244,18 +244,18 @@ export function HomePage() {
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center rounded-xl bg-cyan-50 text-cyan-700">
-                      <Icon className="h-8 w-8" aria-hidden="true" />
+                      <Icon className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true" />
                     </div>
                   )}
                 </div>
-                <div className="flex flex-1 flex-col justify-between p-5">
+                <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
                   <div>
-                    <h3 className="text-base font-semibold text-slate-900 transition group-hover:text-cyan-700">
+                    <h3 className="text-sm font-semibold text-slate-900 transition group-hover:text-cyan-700 sm:text-base">
                       {category.name}
                     </h3>
-                    <p className="mt-1 text-sm text-slate-600">{category.description}</p>
+                    <p className="mt-1 hidden text-sm text-slate-600 sm:block">{category.description}</p>
                   </div>
-                  <p className="mt-4 text-xs font-semibold text-cyan-700">
+                  <p className="mt-2 text-xs font-semibold text-cyan-700 sm:mt-4">
                     {category.product_count} products →
                   </p>
                 </div>
@@ -265,35 +265,35 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="space-y-5">
+      <section className="space-y-4 sm:space-y-5">
         <div className="flex items-end justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
               Featured Electronics
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="text-xs text-slate-600 sm:text-sm">
               Top picks ready to ship across Nigeria.
             </p>
           </div>
           <Link
             to="/products"
-            className="text-sm font-semibold text-cyan-700 hover:underline"
+            className="shrink-0 text-xs font-semibold text-cyan-700 hover:underline sm:text-sm"
           >
             View all →
           </Link>
         </div>
 
         {catalogLoading ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((idx) => (
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+            {[1, 2, 3, 4].map((idx) => (
               <div
                 key={idx}
-                className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-white"
+                className="h-60 animate-pulse rounded-2xl border border-slate-200 bg-white sm:h-72"
               />
             ))}
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
             {featuredShowcase.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -301,29 +301,29 @@ export function HomePage() {
         )}
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white px-6 py-8 shadow-sm sm:px-10">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+      <section className="rounded-2xl border border-slate-200 bg-white px-5 py-6 shadow-sm sm:rounded-3xl sm:px-10 sm:py-8">
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center md:gap-6">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-800">
               <FiZap className="h-3.5 w-3.5" aria-hidden="true" />
               Nationwide Express Dispatch
             </span>
-            <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+            <h2 className="text-xl font-bold text-slate-900 sm:text-3xl">
               Upgrade Your Setup with Verified Tech &amp; Fast Delivery
             </h2>
-            <p className="max-w-2xl text-sm text-slate-600">
+            <p className="max-w-2xl text-xs text-slate-600 sm:text-sm">
               Pay seamlessly in Naira with cards, bank transfer, or USSD via Flutterwave and
               follow your order status from confirmation to doorstep delivery.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-medium text-slate-700">
+            <span className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-700 sm:px-4 sm:py-2.5">
               <FiTruck className="h-4 w-4 text-cyan-700" aria-hidden="true" />
               Same-day Lagos dispatch
             </span>
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 sm:py-3"
             >
               Shop Now
               <FiArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -332,35 +332,35 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="space-y-5">
+      <section className="space-y-4 sm:space-y-5">
         <div className="flex items-end justify-between gap-2">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
               Latest Arrivals
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="text-xs text-slate-600 sm:text-sm">
               Fresh smartphones, laptops, audio, and power accessories in stock.
             </p>
           </div>
           <Link
             to="/products?sort=newest"
-            className="text-sm font-semibold text-cyan-700 hover:underline"
+            className="shrink-0 text-xs font-semibold text-cyan-700 hover:underline sm:text-sm"
           >
             Browse newest →
           </Link>
         </div>
 
         {catalogLoading ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((idx) => (
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+            {[1, 2, 3, 4].map((idx) => (
               <div
                 key={idx}
-                className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-white"
+                className="h-60 animate-pulse rounded-2xl border border-slate-200 bg-white sm:h-72"
               />
             ))}
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
             {latestShowcase.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

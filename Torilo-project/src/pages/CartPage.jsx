@@ -66,10 +66,10 @@ export function CartPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
+    <div className="mx-auto max-w-6xl space-y-6 px-3.5 py-6 sm:space-y-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 sm:pb-5">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Shopping Cart</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Shopping Cart</h1>
           <p className="mt-1 text-sm text-slate-600">
             {itemCount === 0
               ? 'Your cart is currently empty.'
@@ -162,14 +162,14 @@ export function CartPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 sm:justify-end">
+                  <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3 sm:justify-end sm:gap-4 sm:border-t-0 sm:pt-0">
                     <div className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50">
                       <button
                         type="button"
                         disabled={syncing}
                         onClick={() => handleQtyChange(item, item.quantity - 1)}
                         aria-label={`Decrease quantity of ${product.name}`}
-                        className="p-2 text-slate-700 hover:bg-slate-200/70 disabled:opacity-50"
+                        className="flex h-10 w-10 items-center justify-center text-slate-700 hover:bg-slate-200/70 disabled:opacity-50"
                       >
                         <FiMinus className="h-3.5 w-3.5" />
                       </button>
@@ -181,14 +181,14 @@ export function CartPage() {
                         disabled={syncing || item.quantity >= product.stock}
                         onClick={() => handleQtyChange(item, item.quantity + 1)}
                         aria-label={`Increase quantity of ${product.name}`}
-                        className="p-2 text-slate-700 hover:bg-slate-200/70 disabled:opacity-40"
+                        className="flex h-10 w-10 items-center justify-center text-slate-700 hover:bg-slate-200/70 disabled:opacity-40"
                       >
                         <FiPlus className="h-3.5 w-3.5" />
                       </button>
                     </div>
 
-                    <div className="min-w-[6.5rem] text-right">
-                      <p className="text-base font-bold text-slate-900">
+                    <div className="min-w-[5.5rem] text-right sm:min-w-[6.5rem]">
+                      <p className="text-base font-bold tabular-nums text-slate-900">
                         {formatNaira(item.line_total)}
                       </p>
                     </div>
@@ -198,7 +198,7 @@ export function CartPage() {
                       disabled={syncing}
                       onClick={() => handleRemove(item)}
                       aria-label={`Remove ${product.name}`}
-                      className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
                     >
                       <FiTrash2 className="h-4 w-4" />
                     </button>

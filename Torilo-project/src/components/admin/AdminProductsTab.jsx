@@ -341,7 +341,7 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800">
                 {uploading ? (
-                  <LoadingSpinner size="sm" label="Uploading..." />
+                  <LoadingSpinner size="sm" tone="inverse" label="Uploading..." />
                 ) : (
                   <>
                     <FiUploadCloud className="h-4 w-4" aria-hidden="true" />
@@ -407,9 +407,13 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
               <button
                 type="submit"
                 disabled={saving || uploading}
-                className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-5 py-2 text-xs font-semibold text-white hover:bg-cyan-700 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-5 py-2 text-xs font-semibold text-white hover:bg-cyan-700 disabled:opacity-80"
               >
-                {saving ? <LoadingSpinner size="sm" label="Saving..." /> : 'Save Product'}
+                {saving ? (
+                  <LoadingSpinner size="sm" tone="inverse" label="Saving..." />
+                ) : (
+                  'Save Product'
+                )}
               </button>
             </div>
           </div>
@@ -500,7 +504,7 @@ export function AdminProductsTab({ products, categories, onRefresh }) {
                       aria-label={`Delete ${product.name}`}
                     >
                       {deletingId === product.id ? (
-                        <LoadingSpinner size="sm" />
+                        <LoadingSpinner size="sm" tone="inherit" />
                       ) : (
                         <FiTrash2 className="h-4 w-4" />
                       )}

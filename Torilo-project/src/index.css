@@ -8,7 +8,7 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
 
@@ -25,4 +25,106 @@
   textarea:focus-visible {
     @apply outline-2 outline-offset-2 outline-cyan-600;
   }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Automatic dark theme palette across all pages & admin views */
+.dark :where(main .bg-white) {
+  background-color: #0f172a;
+}
+
+.dark :where(main .bg-slate-50) {
+  background-color: #1e293b;
+}
+
+.dark :where(main .bg-slate-100) {
+  background-color: #1e293b;
+}
+
+.dark :where(main .border-slate-200) {
+  border-color: #1e293b;
+}
+
+.dark :where(main .border-slate-100) {
+  border-color: #1e293b;
+}
+
+.dark :where(main .border-slate-300) {
+  border-color: #334155;
+}
+
+.dark :where(main .text-slate-900) {
+  color: #f8fafc;
+}
+
+.dark :where(main .text-slate-800) {
+  color: #e2e8f0;
+}
+
+.dark :where(main .text-slate-700) {
+  color: #cbd5e1;
+}
+
+.dark :where(main .text-slate-600) {
+  color: #94a3b8;
+}
+
+.dark :where(main .text-slate-500) {
+  color: #94a3b8;
+}
+
+.dark :where(main .text-cyan-700) {
+  color: #22d3ee;
+}
+
+.dark :where(main .text-cyan-800) {
+  color: #67e8f9;
+}
+
+.dark :where(main .bg-cyan-50) {
+  background-color: rgb(8 51 68 / 0.55);
+}
+
+.dark :where(main input),
+.dark :where(main select),
+.dark :where(main textarea) {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.dark :where(main input::placeholder),
+.dark :where(main textarea::placeholder) {
+  color: #64748b;
+}
+
+.dark :where(main table thead) {
+  background-color: #020617;
+  color: #94a3b8;
+}
+
+.dark :where(main table tbody tr:hover) {
+  background-color: rgb(30 41 59 / 0.6);
+}
+
+.dark :where(main button.bg-slate-900),
+.dark :where(main a.bg-slate-900) {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  color: #f8fafc;
+}
+
+.dark :where(main button.bg-slate-900:hover),
+.dark :where(main a.bg-slate-900:hover) {
+  background-color: #334155;
 }

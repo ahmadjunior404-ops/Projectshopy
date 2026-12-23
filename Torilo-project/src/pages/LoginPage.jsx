@@ -96,9 +96,13 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-80"
           >
-            {submitting ? <LoadingSpinner size="sm" label="Signing in..." /> : 'Sign In'}
+            {submitting ? (
+              <LoadingSpinner size="sm" tone="inverse" label="Signing in..." />
+            ) : (
+              'Sign In'
+            )}
           </button>
         </form>
 
